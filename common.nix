@@ -17,22 +17,22 @@ let
     vendorHash = null;
   };
 
-  # Codex moves faster than nixpkgs, so pin the release ourselves.
-  codex = pkgs.codex.overrideAttrs (_: rec {
-    version = "0.153.3";
-    src = pkgs.fetchFromGitHub {
-      owner = "openai";
-      repo = "codex";
-      tag = "rust-v${version}";
-      hash = "sha256-JujjJx9GHcTgirqEFr9tc4Ghzx65YNOqpNCc7rtthfI=";
-    };
-    cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
-      pname = "codex";
-      inherit version src;
-      sourceRoot = "${src.name}/codex-rs";
-      hash = "sha256-GG6kOXmCdq+bZLU2ul0DIVL8lDuweayvZvXn6+bcUZw=";
-    };
-  });
+  # # Codex moves faster than nixpkgs, so pin the release ourselves.
+  # codex = pkgs.codex.overrideAttrs (_: rec {
+  #   version = "0.153.3";
+  #   src = pkgs.fetchFromGitHub {
+  #     owner = "openai";
+  #     repo = "codex";
+  #     tag = "rust-v${version}";
+  #     hash = "sha256-JujjJx9GHcTgirqEFr9tc4Ghzx65YNOqpNCc7rtthfI=";
+  #   };
+  #   cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+  #     pname = "codex";
+  #     inherit version src;
+  #     sourceRoot = "${src.name}/codex-rs";
+  #     hash = "sha256-GG6kOXmCdq+bZLU2ul0DIVL8lDuweayvZvXn6+bcUZw=";
+  #   };
+  # });
 
   # # claude-code moves faster than nixpkgs, so pin the release ourselves.
   # # Bump with `scripts/update-claude-code.sh [version]`, which rewrites
@@ -158,9 +158,6 @@ in
     claude-code
     codex
 
-    # Github
-    gh
-
     # Random build bullshit
     libiconv
 
@@ -178,12 +175,6 @@ in
 
     # Profiling
     samply
-
-    # Speling
-    aspell
-    aspellDicts.en
-    aspellDicts.en-computers
-    aspellDicts.en-science
 
     # Linting stuff
     shellcheck
@@ -389,6 +380,14 @@ in
       ".envrc"
       ".direnv/"
     ];
+  };
+
+  programs.gh = {
+    enable = true;
+    settings = {
+      git_protocol = "ssh";
+      editor = "vex";
+    };
   };
 
   programs.man = {
