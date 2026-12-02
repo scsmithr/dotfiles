@@ -281,6 +281,8 @@ in
     recursive = true;
   };
 
+  home.file.".config/rex/init.lua".source = ./rex/init.lua;
+
   home.file.".emacs.d" = {
     source = ./emacs;
     recursive = true;
