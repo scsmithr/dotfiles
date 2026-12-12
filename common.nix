@@ -3,36 +3,13 @@
 {config, pkgs, specialArgs, ...}:
 
 let
-  cloud-provider-kind = pkgs.buildGoModule {
-    src = pkgs.fetchFromGitHub {
-      owner = "kubernetes-sigs";
-      repo = "cloud-provider-kind";
-      rev = "v0.1.0";
-      sha256 = "sha256-PWdw0B4RwrJfqq4tTBKGZXkt3zcxEa6p7j/0UCLhDnA=";
-    };
-
-    pname = "cloud-provider-kind";
-    name = "cloud-provider-kind";
-
-    vendorHash = null;
+  # Pin the Apple Silicon release so Codex can be updated independently of nixpkgs.
+  codex = pkgs.fetchzip {
+    name = "codex-0.177.4";
+    url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz";
+    hash = "sha256-ECdCwuKufc1i7Ywaw/X2SFarGQwiXofuCI4rCnH3TNQ=";
+    stripRoot = false;
   };
-
-  # # Codex moves faster than nixpkgs, so pin the release ourselves.
-  # codex = pkgs.codex.overrideAttrs (_: rec {
-  #   version = "0.153.3";
-  #   src = pkgs.fetchFromGitHub {
-  #     owner = "openai";
-  #     repo = "codex";
-  #     tag = "rust-v${version}";
-  #     hash = "sha256-JujjJx9GHcTgirqEFr9tc4Ghzx65YNOqpNCc7rtthfI=";
-  #   };
-  #   cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
-  #     pname = "codex";
-  #     inherit version src;
-  #     sourceRoot = "${src.name}/codex-rs";
-  #     hash = "sha256-GG6kOXmCdq+bZLU2ul0DIVL8lDuweayvZvXn6+bcUZw=";
-  #   };
-  # });
 
   # # claude-code moves faster than nixpkgs, so pin the release ourselves.
   # # Bump with `scripts/update-claude-code.sh [version]`, which rewrites
@@ -192,8 +169,6 @@ in
     kubectl
     kustomize
     kubernetes-helm
-    kind
-    cloud-provider-kind
 
     # Security
     doppler
