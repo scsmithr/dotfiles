@@ -11,6 +11,18 @@ let
     stripRoot = false;
   };
 
+  # The Lean grammar in our nixpkgs pin predates the highlighting queries.
+  leanGrammar = pkgs.tree-sitter.buildGrammar {
+    language = "lean";
+    version = "0.2.0-unstable-2026-12-01";
+    src = pkgs.fetchFromGitHub {
+      owner = "Julian";
+      repo = "tree-sitter-lean";
+      rev = "eb87b4b1387e7962652075f5d1506119a8dfdea4";
+      hash = "sha256-A0TfvO3C6X/9iqrONhIEFC2UFbDMKwlf4GQWNvHvdXs=";
+    };
+  };
+
   # # claude-code moves faster than nixpkgs, so pin the release ourselves.
   # # Bump with `scripts/update-claude-code.sh [version]`, which rewrites
   # # claude-code.json, then `home-manager switch`.
@@ -251,6 +263,9 @@ in
     source = ./nvim;
     recursive = true;
   };
+
+  home.file.".config/nvim/parser/lean.so".source = "${leanGrammar}/parser";
+  home.file.".config/nvim/queries/lean/highlights.scm".source = "${leanGrammar}/queries/highlights.scm";
 
   home.file.".config/rex/init.lua".source = ./rex/init.lua;
 

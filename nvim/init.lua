@@ -57,6 +57,16 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+vim.lsp.semantic_tokens.enable(false)
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("LeanHighlight", { clear = true }),
+  pattern = "lean",
+  callback = function(event)
+    vim.treesitter.start(event.buf)
+  end,
+})
+
 -- A package can have its own tsconfig and share TypeScript at the repo root.
 local function typescript_command(root)
   if root then
