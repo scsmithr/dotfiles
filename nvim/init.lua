@@ -1,4 +1,3 @@
-vim.cmd.colorscheme("wildcharm")
 vim.opt.number = true
 vim.opt.signcolumn = "yes"
 vim.opt.scrolloff = 2
@@ -17,6 +16,14 @@ vim.opt.shiftwidth = 4
 vim.opt.smarttab = false
 
 vim.keymap.set("n", "-", "<cmd>Explore<cr>")
+
+-- Rust block docs inherit the line doc highlight. Use regular comment colors for both.
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = vim.api.nvim_create_augroup("RustDocColors", { clear = true }),
+  pattern = "wildcharm",
+  command = "highlight! link rustCommentLineDoc Comment",
+})
+vim.cmd.colorscheme("wildcharm")
 
 -- Set some tab widths for file types.
 vim.api.nvim_create_autocmd("FileType", {
