@@ -326,7 +326,7 @@ in
         name = "Sean Smith";
       };
       core = {
-        editor = "vex";
+        editor = "nvim";
         hooksPath = "/dev/null";
       };
       github = {
