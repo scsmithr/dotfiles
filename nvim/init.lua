@@ -17,11 +17,15 @@ vim.opt.smarttab = false
 
 vim.keymap.set("n", "-", "<cmd>Explore<cr>")
 
--- Rust block docs inherit the line doc highlight. Use regular comment colors for both.
 vim.api.nvim_create_autocmd("ColorScheme", {
-  group = vim.api.nvim_create_augroup("RustDocColors", { clear = true }),
+  group = vim.api.nvim_create_augroup("WildcharmOverrides", { clear = true }),
   pattern = "wildcharm",
-  command = "highlight! link rustCommentLineDoc Comment",
+  callback = function()
+    -- Rust block docs inherit the line doc highlight. Use regular comment colors for both.
+    vim.cmd("highlight! link rustCommentLineDoc Comment")
+    -- Clear the background so the thin vertical split character is visible.
+    vim.cmd("highlight VertSplit guibg=NONE ctermbg=NONE")
+  end,
 })
 vim.cmd.colorscheme("wildcharm")
 
