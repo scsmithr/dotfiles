@@ -116,10 +116,7 @@ in
     htop
     imagemagick
     jq
-    just
-    lazygit
     neovim
-    helix
     optipng
     pandoc
     qemu
@@ -145,10 +142,6 @@ in
 
     # SQL clients
     postgresql
-
-    # PDF rendering
-    # Stuff needed for nice pdf rendering using doc-view.
-    mupdf
 
     # Profiling
     samply
