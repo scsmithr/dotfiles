@@ -166,6 +166,9 @@ in
     # Security
     doppler
 
+    # Lean
+    lean
+
     # C/C++
     cmake
     doxygen

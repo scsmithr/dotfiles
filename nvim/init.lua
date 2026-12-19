@@ -57,8 +57,6 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-vim.lsp.semantic_tokens.enable(false)
-
 -- A package can have its own tsconfig and share TypeScript at the repo root.
 local function typescript_command(root)
   if root then
@@ -86,6 +84,11 @@ local language_servers = {
     cmd = { "gopls" },
     filetypes = { "go", "gomod", "gowork", "gotmpl" },
     root_markers = { "go.work", "go.mod", ".git" },
+  },
+  leanls = {
+    cmd = { "lake", "serve" },
+    filetypes = { "lean" },
+    root_markers = { { "lakefile.toml", "lakefile.lean" }, "lean-toolchain" },
   },
   ts_ls = {
     cmd = function(dispatchers, config)
